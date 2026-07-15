@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Test 2 - Nouns | Ms. Chris</title>
+<style>
+  :root{
+    --board: #1f3a2e;
+    --board-2: #24422f;
+    --chalk: #f4f1e6;
+    --chalk-dim: #cfd9c9;
+    --yellow: #f2d675;
+    --pink: #e79ea3;
+    --wood: #7a5230;
+    --wood-dark: #5c3c22;
+    --good: #7fbf7a;
+    --bad: #e2726b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background: var(--wood-dark);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    color: var(--chalk);
+    padding: 24px 12px 80px;
+  }
+  .board{
+    max-width: 880px;
+    margin: 0 auto;
+    background: radial-gradient(ellipse at top left, var(--board-2), var(--board));
+    border: 14px solid var(--wood);
+    border-radius: 10px;
+    box-shadow: 0 0 0 4px var(--wood-dark), 0 20px 40px rgba(0,0,0,.5);
+    padding: 28px 28px 40px;
+  }
+  .header{
+    text-align:center;
+    border-bottom: 2px dashed var(--chalk-dim);
+    padding-bottom: 16px;
+    margin-bottom: 22px;
+  }
+  .header .tag{
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--yellow);
+    text-transform: uppercase;
+  }
+  .header h1{
+    font-family: 'Brush Script MT', cursive;
+    font-size: 42px;
+    margin: 4px 0 2px;
+    color: var(--chalk);
+    text-shadow: 0 0 6px rgba(244,241,230,.35);
+  }
+  .header h2{
+    font-size: 18px;
+    margin: 2px 0 0;
+    font-weight: 600;
+    color: var(--chalk-dim);
+    letter-spacing: 1px;
+  }
+  .meta{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+    font-size: 14px;
+  }
+  .meta label{ display:block; color: var(--chalk-dim); margin-bottom:4px;}
+  .meta input{
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid var(--chalk-dim);
+    color: var(--chalk);
+    font-size: 15px;
+    padding: 4px 2px;
+    width: 220px;
+    outline: none;
+  }
+  .meta input:focus{ border-color: var(--yellow); }
+  .timer{
+    margin-left:auto;
+    align-self:flex-end;
+    font-size: 15px;
+    color: var(--yellow);
+    font-variant-numeric: tabular-nums;
+  }
+  .exercise-title{
+    color: var(--yellow);
+    font-size: 17px;
+    margin: 30px 0 6px;
+    border-left: 4px solid var(--pink);
+    padding-left: 10px;
+  }
+  .exercise-sub{
+    font-size: 13px;
+    color: var(--chalk-dim);
+    margin: 0 0 14px 14px;
+    font-style: italic;
+  }
+  .passage{
+    background: rgba(244,241,230,.06);
+    border: 1px dashed var(--chalk-dim);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 10px;
+  }
+  .passage select{
+    background: var(--board-2);
+    color: var(--yellow);
+    border: 1px solid var(--chalk-dim);
+    border-radius: 4px;
+    padding: 2px 4px;
+    font-size: 14px;
+  }
+  .q{
+    background: rgba(255,255,255,.03);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    transition: background .2s, box-shadow .2s;
+  }
+  .q .prompt{ font-size: 15px; margin-bottom: 6px;}
+  .q .num{ color: var(--yellow); font-weight:700; margin-right:6px;}
+  .options{ display:flex; flex-wrap:wrap; gap: 10px 22px; padding-left: 6px;}
+  .opt{ display:flex; align-items:center; gap:6px; font-size:14px; cursor:pointer;}
+  .opt input{ accent-color: var(--yellow); cursor:pointer;}
+  .q.correct{ box-shadow: inset 4px 0 0 var(--good); background: rgba(127,191,122,.10);}
+  .q.wrong{ box-shadow: inset 4px 0 0 var(--bad); background: rgba(226,114,107,.10);}
+  .answer-note{
+    display:none;
+    font-size: 13px;
+    color: var(--good);
+    margin-top: 6px;
+    padding-left: 6px;
+  }
+  .q.wrong .answer-note{ display:block; color: var(--pink);}
+  .q.correct .answer-note{ display:none;}
+  .submit-bar{
+    position: sticky;
+    bottom: 14px;
+    display:flex;
+    justify-content:center;
+    gap: 14px;
+    margin-top: 30px;
+  }
+  button{
+    font-size: 16px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    cursor:pointer;
+    font-weight:700;
+    letter-spacing: .5px;
+  }
+  #submitBtn{ background: var(--yellow); color: #3a2a10;}
+  #submitBtn:hover{ filter: brightness(1.08);}
+  #printBtn{ background: transparent; color: var(--chalk); border: 1.5px solid var(--chalk-dim); display:none;}
+  #printBtn:hover{ border-color: var(--yellow); color: var(--yellow);}
+  #resultPanel{
+    display:none;
+    background: rgba(244,241,230,.08);
+    border: 2px solid var(--yellow);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    text-align:center;
+  }
+  #resultPanel h3{ margin:0 0 6px; font-size: 26px; color: var(--yellow);}
+  #resultPanel .breakdown{
+    display:flex; justify-content:center; gap: 22px; flex-wrap:wrap;
+    font-size: 14px; color: var(--chalk-dim); margin-top: 8px;
+  }
+  #resultPanel .breakdown b{ color: var(--chalk);}
+  .footer{
+    text-align:center;
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 2px dashed var(--chalk-dim);
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--chalk-dim);
+    text-transform: uppercase;
+  }
+  .sync-status{
+    text-align:center;
+    font-size: 13px;
+    color: var(--chalk-dim);
+    min-height: 18px;
+    margin-top: 10px;
+  }
+  .sync-status.ok{ color: var(--good); }
+  .sync-status.err{ color: var(--bad); }
+  @media print{
+    body{ background: white; color:black; padding:0;}
+    .board{ border:none; box-shadow:none; background:white;}
+    .submit-bar, #printBtn{ display:none !important;}
+    .q.wrong, .q.correct{ box-shadow:none;}
+  }
+  @media (max-width: 520px){
+    .header h1{ font-size: 32px;}
+    .meta input{ width: 100%;}
+  }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <div class="header">
+    <div class="tag">Chris Class</div>
+    <h1>Mini Test 2</h1>
+    <h2>NOUNS — 40 questions — 45–60 minutes</h2>
+  </div>
+
+  <div class="meta">
+    <div>
+      <label>Họ và tên</label>
+      <input type="text" id="studentName" placeholder="Nguyễn Văn A">
+    </div>
+    <div>
+      <label>Lớp</label>
+      <input type="text" id="studentClass" placeholder="10A1">
+    </div>
+    <div class="timer" id="timer">45:00</div>
+  </div>
+
+  <div id="resultPanel">
+    <h3 id="scoreHeadline"></h3>
+    <div class="breakdown" id="scoreBreakdown"></div>
+  </div>
+
+  <!-- EXERCISE 1 -->
+  <div class="exercise-title">Exercise 1 — Chọn đáp án đúng để hoàn thành câu</div>
+  <div class="exercise-sub">Questions 1–15</div>
+  <div id="ex1"></div>
+
+  <!-- EXERCISE 2 -->
+  <div class="exercise-title">Exercise 2 — Từ in đậm đúng hay sai về mặt ngữ pháp?</div>
+  <div class="exercise-sub">Questions 16–25</div>
+  <div id="ex2"></div>
+
+  <!-- EXERCISE 3 -->
+  <div class="exercise-title">Exercise 3 — Xác định phần gạch chân bị sai</div>
+  <div class="exercise-sub">Questions 26–31</div>
+  <div id="ex3"></div>
+
+  <!-- EXERCISE 4 -->
+  <div class="exercise-title">Exercise 4 — Đọc đoạn văn và chọn đáp án đúng</div>
+  <div class="exercise-sub">Questions 32–40</div>
+  <div class="passage" id="passage"></div>
+
+  <div class="submit-bar">
+    <button id="submitBtn" onclick="gradeTest()">Nộp bài / Submit</button>
+    <button id="printBtn" onclick="window.print()">In kết quả / Print</button>
+  </div>
+
+  <div class="sync-status" id="syncStatus"></div>
+
+  <div class="footer">TOEIC K1 &nbsp;—&nbsp; 0347.497.837</div>
+
+</div>
+
+<script>
+/* ---------------- GOOGLE SHEET AUTO-COLLECT ----------------
+  Để điểm học sinh tự động chạy về Google Sheet của bạn, làm 1 lần duy nhất:
+  1) Tạo 1 Google Sheet mới (đặt tên vd "Ket qua Mini Test 2").
+  2) Vào Extensions > Apps Script, xoá code mẫu, dán đoạn code Apps Script
+     mà Claude đã cung cấp riêng bên dưới khung chat (Google Apps Script).
+  3) Bấm Deploy > New deployment > chọn "Web app".
+     - Execute as: Me
+     - Who has access: Anyone
+  4) Copy đường link kết thúc bằng /exec, dán vào biến SHEET_WEBHOOK_URL bên dưới.
+  Nếu chưa dán link, bài vẫn chấm điểm và hiện kết quả bình thường,
+  chỉ là không tự động gửi về Sheet cho tới khi bạn dán link vào.
+------------------------------------------------------------- */
+const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyB7S4MiEY6hXbE0a4fMS6EDeve-nUzJTR1k_6H6mXqaxk31iI18OYcrWpyHvTA758B/exec"; // <-- link Google Apps Script /exec của Chris
+
+function sendResultToSheet(payload){
+  const statusEl = document.getElementById('syncStatus');
+  if(!SHEET_WEBHOOK_URL){
+    statusEl.textContent = "Chưa kết nối Google Sheet — điểm chỉ hiển thị tại chỗ.";
+    statusEl.className = "sync-status";
+    return;
+  }
+  statusEl.textContent = "Đang gửi kết quả về Google Sheet...";
+  statusEl.className = "sync-status";
+  fetch(SHEET_WEBHOOK_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify(payload)
+  }).then(()=>{
+    // mode:"no-cors" always resolves here even if the server itself errored,
+    // so this only confirms the request was sent, not that the sheet updated.
+    statusEl.innerHTML = "Đã gửi kết quả về Google Sheet cho cô Chris.<br><span style='font-size:11px;'>(Nếu cô không thấy điểm trong Sheet, nhờ học sinh chụp lại dòng chữ này và điểm phía trên.)</span>";
+    statusEl.className = "sync-status ok";
+  }).catch((err)=>{
+    console.error("Gửi kết quả thất bại:", err);
+    statusEl.innerHTML = `Gửi kết quả thất bại — vui lòng chụp màn hình gửi cô.<br>
+      <textarea readonly style="width:100%;max-width:500px;height:70px;margin-top:6px;font-size:11px;background:#111;color:#eee;border:1px solid #999;border-radius:4px;padding:4px;">${JSON.stringify(payload)}</textarea>`;
+    statusEl.className = "sync-status err";
+  });
+}
+
+/* ---------------- DATA ---------------- */
+
+const ex1Data = [
+ {n:1, text:"_______ say that the environment is threatened by pollution.", opts:{A:"Scientists",B:"Scientist",C:"A scientist",D:"An scientist"}, correct:"A"},
+ {n:2, text:"The _______ were playing in the yard when it started to rain.", opts:{A:"Childs",B:"Child",C:"Children",D:"Childrens"}, correct:"C"},
+ {n:3, text:"My uncle raises _______ on his farm.", opts:{A:"Sheeps",B:"Sheep",C:"Sheepes",D:"A sheep"}, correct:"B"},
+ {n:4, text:"There are two _______ full of books in the library.", opts:{A:"Shelfs",B:"Shelves",C:"Shelfes",D:"Shelve"}, correct:"B"},
+ {n:5, text:"The _______ knife needs sharpening.", opts:{A:"Chefs'",B:"Chef's",C:"Chefs",D:"Chef"}, correct:"B"},
+ {n:6, text:"_______ is my favorite subject at school.", opts:{A:"Mathematic",B:"Mathematics",C:"The mathematics",D:"A mathematics"}, correct:"B"},
+ {n:7, text:"_______ birthday party was held together at the same restaurant.", opts:{A:"Tom's and Jerry's",B:"Tom and Jerry's",C:"Tom's and Jerry",D:"Tom and Jerry's's"}, correct:"B"},
+ {n:8, text:"The _______ passports were checked carefully at the airport.", opts:{A:"Tourists'",B:"Tourist's",C:"Tourists's",D:"Tourist"}, correct:"A"},
+ {n:9, text:"The _______ were flying south for the winter.", opts:{A:"Gooses",B:"Geeses",C:"Geese",D:"Goose"}, correct:"C"},
+ {n:10, text:"This news _______ very shocking to everyone in the office.", opts:{A:"are",B:"is",C:"were",D:"have been"}, correct:"B"},
+ {n:11, text:"_______ needs to be repaired before the factory reopens.", opts:{A:"The equipments",B:"An equipment",C:"The equipment",D:"Equipments"}, correct:"C"},
+ {n:12, text:"The _______ of the two companies decided to merge last year.", opts:{A:"CEO's",B:"CEOs",C:"CEOs'",D:"CEO"}, correct:"B"},
+ {n:13, text:"My _______ toys are kept in the garage.", opts:{A:"Brother-in-law's",B:"Brother's-in-law",C:"Brothers-in-law's",D:"Brother-in-laws'"}, correct:"C"},
+ {n:14, text:"_______ is the study of living organisms.", opts:{A:"Biology",B:"Biologies",C:"A biology",D:"The biologies"}, correct:"A"},
+ {n:15, text:"The _______ nests were found near the lake.", opts:{A:"Bird's",B:"Birds'",C:"Birds",D:"Bird"}, correct:"B"},
+];
+
+const ex2Data = [
+ {n:16, text:'The <b>oxes</b> pulled the heavy cart across the field.', correct:"B"},
+ {n:17, text:'She has two <b>brothers</b> and one sister.', correct:"A"},
+ {n:18, text:'The <b>fishes</b> in this river are quite small.', correct:"B"},
+ {n:19, text:'The <b>species</b> of butterflies found here is very rare.', correct:"A"},
+ {n:20, text:'She gave me a lot of useful <b>informations</b>.', correct:"B"},
+ {n:21, text:"The <b>team's</b> captain gave an inspiring speech before the match.", correct:"A"},
+ {n:22, text:'My <b>parents-in-law</b> are visiting us next week.', correct:"A"},
+ {n:23, text:'There were several <b>serieses</b> of unfortunate events last month.', correct:"B"},
+ {n:24, text:"The <b>children's</b> playground was renovated last summer.", correct:"A"},
+ {n:25, text:'The <b>crisises</b> in the region have worsened recently.', correct:"B"},
+];
+
+// Exercise 3 data (find-the-error, 2-3 option choices)
+const ex3Real = [
+ {n:26, html:'The two <b>mouses</b> were caught in a trap near the <b>barn</b>.', opts:{A:"mouses",B:"barn"}, correct:"A"},
+ {n:27, html:'She has <b>a lot of</b> <b>furnitures</b> in her <b>new</b> apartment.', opts:{A:"a lot of",B:"furnitures",C:"new"}, correct:"B"},
+ {n:28, html:'The <b>knifes</b> in the <b>kitchen</b> drawer <b>need</b> sharpening.', opts:{A:"knifes",B:"kitchen",C:"need"}, correct:"A"},
+ {n:29, html:'<b>Both</b> of the <b>childs</b> were laughing <b>loudly</b> in the park.', opts:{A:"Both",B:"childs",C:"loudly"}, correct:"B"},
+ {n:30, html:'The two <b>country\'s</b> leaders <b>met</b> yesterday to discuss trade.', opts:{A:"country's",B:"met"}, correct:"A"},
+ {n:31, html:'My <b>sister-in-laws</b> are <b>coming</b> to visit for the <b>holidays</b>.', opts:{A:"sister-in-laws",B:"coming",C:"holidays"}, correct:"A"},
+];
+
+const ex4Data = [
+ {n:32, opts:{A:"trip",B:"trips"}, correct:"A"},
+ {n:33, opts:{A:"cow",B:"cows"}, correct:"B"},
+ {n:34, opts:{A:"cow",B:"cows"}, correct:"B"},
+ {n:35, opts:{A:"hen",B:"hens"}, correct:"B"},
+ {n:36, opts:{A:"cheese",B:"cheeses"}, correct:"A"},
+ {n:37, opts:{A:"student",B:"students"}, correct:"B"},
+ {n:38, opts:{A:"outing",B:"outings"}, correct:"B"},
+ {n:39, opts:{A:"family",B:"families"}, correct:"A"},
+ {n:40, opts:{A:"year",B:"years"}, correct:"A"},
+];
+
+/* ---------------- RENDER ---------------- */
+
+function renderMCQ(container, data, letters){
+  data.forEach(q=>{
+    const div = document.createElement('div');
+    div.className = 'q';
+    div.id = 'q'+q.n;
+    let optsHtml = '';
+    letters.forEach(L=>{
+      if(q.opts[L] !== undefined){
+        optsHtml += `<label class="opt"><input type="radio" name="q${q.n}" value="${L}"> ${L}. ${q.opts[L]}</label>`;
+      }
+    });
+    div.innerHTML = `<div class="prompt"><span class="num">${q.n}.</span>${q.text || q.html}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="answer-note"></div>`;
+    container.appendChild(div);
+  });
+}
+
+// Exercise 1 (A-D)
+renderMCQ(document.getElementById('ex1'), ex1Data, ['A','B','C','D']);
+
+// Exercise 2 (Đúng / Sai)
+ex2Data.forEach(q=>{
+  const div = document.createElement('div');
+  div.className = 'q';
+  div.id = 'q'+q.n;
+  div.innerHTML = `<div class="prompt"><span class="num">${q.n}.</span>${q.text}</div>
+    <div class="options">
+      <label class="opt"><input type="radio" name="q${q.n}" value="A"> A. Đúng</label>
+      <label class="opt"><input type="radio" name="q${q.n}" value="B"> B. Sai</label>
+    </div>
+    <div class="answer-note"></div>`;
+  document.getElementById('ex2').appendChild(div);
+});
+
+// Exercise 3 (find the error)
+ex3Real.forEach(q=>{
+  const div = document.createElement('div');
+  div.className = 'q';
+  div.id = 'q'+q.n;
+  let optsHtml = '';
+  Object.keys(q.opts).forEach(L=>{
+    optsHtml += `<label class="opt"><input type="radio" name="q${q.n}" value="${L}"> ${L}. ${q.opts[L]}</label>`;
+  });
+  div.innerHTML = `<div class="prompt"><span class="num">${q.n}.</span>${q.html}</div>
+    <div class="options">${optsHtml}</div>
+    <div class="answer-note"></div>`;
+  document.getElementById('ex3').appendChild(div);
+});
+
+// Exercise 4 (cloze passage with inline selects)
+const passageTemplate = `Last weekend, our class went on a {32} to the countryside. We visited a farm where we
+saw many {33} grazing in the fields. The farmer showed us how to milk the {34} and collect fresh eggs
+from the {35}. In the afternoon, we had a picnic and ate some {36} sandwiches that our teacher had
+prepared. Everyone had a wonderful time, and the {37} agreed that it was one of the best {38} of the
+year. Before we left, we thanked the farmer and his {39} for their hospitality, and we promised to
+visit again next {40}.`;
+
+let passageHtml = passageTemplate;
+ex4Data.forEach(q=>{
+  let sel = `<select id="q${q.n}" data-qnum="${q.n}">
+    <option value="">(${q.n})</option>
+    <option value="A">A. ${q.opts.A}</option>
+    <option value="B">B. ${q.opts.B}</option>
+  </select>`;
+  passageHtml = passageHtml.replace('{'+q.n+'}', sel);
+});
+document.getElementById('passage').innerHTML = passageHtml;
+
+/* ---------------- TIMER ---------------- */
+let secondsLeft = 45*60;
+const timerEl = document.getElementById('timer');
+const timerInt = setInterval(()=>{
+  secondsLeft--;
+  if(secondsLeft < 0){ clearInterval(timerInt); timerEl.textContent = "Hết giờ!"; return; }
+  const m = Math.floor(secondsLeft/60).toString().padStart(2,'0');
+  const s = (secondsLeft%60).toString().padStart(2,'0');
+  timerEl.textContent = m+":"+s;
+}, 1000);
+
+/* ---------------- GRADING ---------------- */
+
+const allData = {
+  ex1: ex1Data, ex2: ex2Data, ex3: ex3Real, ex4: ex4Data
+};
+
+function getAnswer(qnum){
+  const sel = document.getElementById('q'+qnum);
+  if(sel && sel.tagName === 'SELECT'){ return sel.value; }
+  const radios = document.getElementsByName('q'+qnum);
+  for(const r of radios){ if(r.checked) return r.value; }
+  return '';
+}
+
+function gradeTest(){
+  let scores = {ex1:0, ex2:0, ex3:0, ex4:0};
+  let total = 0;
+
+  Object.keys(allData).forEach(key=>{
+    allData[key].forEach(q=>{
+      const given = getAnswer(q.n);
+      const qDiv = document.getElementById('q'+q.n);
+      const isCorrect = given === q.correct;
+      if(isCorrect){ scores[key]++; total++; }
+      if(qDiv){
+        qDiv.classList.remove('correct','wrong');
+        qDiv.classList.add(isCorrect ? 'correct' : 'wrong');
+        const note = qDiv.querySelector('.answer-note');
+        if(note){
+          if(!isCorrect){
+            const correctText = (q.opts && q.opts[q.correct]) ? q.opts[q.correct] : (q.correct === 'A' ? 'Đúng' : 'Sai');
+            note.textContent = given === ''
+              ? `Chưa trả lời — Đáp án đúng: ${q.correct}. ${correctText}`
+              : `Đáp án đúng: ${q.correct}. ${correctText}`;
+          }
+        }
+      }
+    });
+  });
+
+  // lock inputs
+  document.querySelectorAll('input[type=radio]').forEach(r=> r.disabled = true);
+  document.querySelectorAll('select').forEach(s=> s.disabled = true);
+
+  const name = document.getElementById('studentName').value || '(chưa nhập tên)';
+  const cls = document.getElementById('studentClass').value || '(chưa nhập lớp)';
+
+  const panel = document.getElementById('resultPanel');
+  panel.style.display = 'block';
+  document.getElementById('scoreHeadline').textContent =
+    `${name} — ${cls}: ${total}/40 điểm`;
+  document.getElementById('scoreBreakdown').innerHTML = `
+    <span>Exercise 1: <b>${scores.ex1}/15</b></span>
+    <span>Exercise 2: <b>${scores.ex2}/10</b></span>
+    <span>Exercise 3: <b>${scores.ex3}/6</b></span>
+    <span>Exercise 4: <b>${scores.ex4}/9</b></span>
+  `;
+  panel.scrollIntoView({behavior:'smooth'});
+
+  document.getElementById('submitBtn').style.display = 'none';
+  document.getElementById('printBtn').style.display = 'inline-block';
+  clearInterval(timerInt);
+
+  // gather every answer for the record sent to the sheet
+  const answers = {};
+  Object.keys(allData).forEach(key=>{
+    allData[key].forEach(q=>{ answers['q'+q.n] = getAnswer(q.n); });
+  });
+
+  sendResultToSheet({
+    timestamp: new Date().toISOString(),
+    name: name,
+    class: cls,
+    total: total,
+    ex1: scores.ex1,
+    ex2: scores.ex2,
+    ex3: scores.ex3,
+    ex4: scores.ex4,
+    answers: answers
+  });
+}
+</script>
+</body>
+</html>
